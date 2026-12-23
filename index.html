@@ -45,15 +45,13 @@ footer{margin-top:18px;max-width:560px;text-align:center;color:var(--mut);font-s
 @keyframes s{to{transform:rotate(360deg)}}
 .hide{display:none}
 
-.note{border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:13.5px;margin:14px 0 0}
-.note p{margin:0 0 8px}.note p:last-child{margin:0}
 body.open{display:block;padding:0;overflow:hidden}
 #tool{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
 </style>
 </head>
 <body>
 <main class="card" id="card" aria-live="polite"><div class="spin"></div></main>
-<footer id="foot">Educational material under development; not for clinical or regulatory use. · Dr Shady Alkhazzam</footer>
+<footer id="foot">Educational material under development; not for clinical or regulatory use. · Conceptualized, Designed &amp; Developed by Dr Shady Alkhazzam</footer>
 <script type="module">
 /* Expert review page (its own repository: course-review). It uses the Supabase project fluoro-sims,
    but its own session, its own list of people (review_access) and its own private bucket ("review"). */
@@ -106,9 +104,7 @@ function vRequest(user){
   card.innerHTML = head("Request access", "Needed once. Dr Shady Alkhazzam approves each request personally.") +
     `<form id="f"><label for="nm">Full name *</label><input id="nm" required maxlength="80" autocomplete="name">
      <label for="og">Organisation (optional)</label><input id="og" maxlength="120" autocomplete="organization">
-     <div class="note"><p>This course and its simulator are unpublished work, © 2026 Shady Alkhazzam. They are shared with you for review only. Please do not copy them, or share them or your sign-in code with anyone.</p>
-     <p>We keep your name, email, organisation, the times you open the course, how long it stays open, and your browser type. We use this only to manage the review. Your name and email appear lightly on the pages.</p></div>
-     <label class="chk"><input type="checkbox" id="cs"><span>I agree to keep this material confidential, and to this information being kept.</span></label>
+     <label class="chk"><input type="checkbox" id="cs"><span>I agree that my name, email, organisation, browser type and the times I use the course are kept, and used only for this review.</span></label>
      <button class="btn" id="sv">Request access</button><div id="msg" class="msg"></div></form>` + outRow(user.email);
   wireOut();
   $("f").onsubmit = async ev => { ev.preventDefault();
