@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Fluoroscopy course · expert review</title>
+<style>
+:root{--bg:#eef2f5;--card:#fff;--ink:#132430;--mut:#566a78;--line:#d3dce3;--acc:#0f6e78;--acc2:#0b5960;--bad:#a3241b;--ok:#1d6a44}
+@media (prefers-color-scheme:dark){:root{--bg:#0d151b;--card:#141e26;--ink:#e3eaef;--mut:#9babb6;--line:#2a3946;--acc:#3fb6c0;--acc2:#5cc8d1;--bad:#f39488;--ok:#7dd6a0}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif;padding:24px 14px}
+.card{width:100%;max-width:440px;transition:max-width .2s}.card.wide{max-width:620px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 24px;box-shadow:0 6px 24px rgba(0,0,0,.06)}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--acc);display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;flex:none}
+h1{font-size:19px;margin:0}
+.sub{color:var(--mut);font-size:13.5px;margin:2px 0 18px}
+label{display:block;font-weight:600;font-size:13.5px;margin:12px 0 5px}
+input,select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
+input.code{font:600 26px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.45em;text-align:center;direction:ltr}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;width:100%;margin-top:16px;padding:11px 14px;border:0;border-radius:8px;background:var(--acc);color:#fff;font:600 15px system-ui,sans-serif;cursor:pointer}
+.btn:hover{background:var(--acc2)}.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--line)}
+.link{background:none;border:0;color:var(--acc);font:inherit;cursor:pointer;padding:0;text-decoration:underline}
+.msg{min-height:20px;font-size:13.5px;margin-top:10px}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+.apps{display:grid;gap:14px;margin-top:10px}
+.app{--c:#0f6e78;--t:rgba(15,110,120,.07);display:flex;gap:16px;align-items:center;text-align:start;width:100%;padding:16px 16px;border:1px solid var(--line);border-inline-start:6px solid var(--c);border-radius:12px;background:var(--t);color:var(--ink);font:inherit;cursor:pointer;transition:box-shadow .15s,border-color .15s}
+.app:hover,.app:focus-visible{border-color:var(--c);box-shadow:0 4px 14px rgba(0,0,0,.10);outline:none}
+.app.course{--c:#0f6e78;--t:rgba(15,110,120,.07)}.app.sim{--c:#2c62b5;--t:rgba(44,98,181,.07)}.app.challenge{--c:#b0621c;--t:rgba(176,98,28,.07)}
+.app .ic{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;background:var(--c);color:#fff;flex:none}
+.app .ic svg{width:28px;height:28px}
+.app .tx{flex:1;min-width:0}
+.app b{display:inline;font-size:17px}.app .ds{display:block;color:var(--mut);font-size:13.5px;margin-top:2px}
+.app .tag{display:inline-block;margin-inline-start:8px;padding:1px 9px;border:1px solid var(--c);border-radius:999px;color:var(--c);font-size:12px;font-weight:600;vertical-align:2px;white-space:nowrap}
+.app .chev{color:var(--c);font-size:22px;line-height:1;flex:none}
+[dir=rtl] .app .chev{transform:scaleX(-1)}
+@media (prefers-color-scheme:dark){.app.course{--c:#3fb6c0;--t:rgba(63,182,192,.10)}.app.sim{--c:#6b9be6;--t:rgba(107,155,230,.10)}.app.challenge{--c:#e0954f;--t:rgba(224,149,79,.10)}.app .ic{color:#0d151b}}
+.chk{display:flex;gap:9px;align-items:flex-start;font-weight:400;font-size:13.5px;margin-top:14px}
+.chk input{width:auto;margin-top:3px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;font-size:13px;color:var(--mut)}
+.lang{position:fixed;top:12px;inset-inline-end:12px;width:auto;padding:5px 8px;font-size:13px}
+footer{margin-top:18px;max-width:560px;text-align:center;color:var(--mut);font-size:12px}
+.spin{width:30px;height:30px;border:3px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:s 1s linear infinite;margin:18px auto}
+@keyframes s{to{transform:rotate(360deg)}}
+.hide{display:none}
+
+.note{border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:13.5px;margin:14px 0 0}
+.note p{margin:0 0 8px}.note p:last-child{margin:0}
+body.open{display:block;padding:0;overflow:hidden}
+#tool{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
+</style>
+</head>
+<body>
+<main class="card" id="card" aria-live="polite"><div class="spin"></div></main>
+<footer id="foot">Educational material under development; not for clinical or regulatory use. · Dr Shady Alkhazzam</footer>
+<script type="module">
+/* Expert review page (its own repository: course-review). It uses the Supabase project fluoro-sims,
+   but its own session, its own list of people (review_access) and its own private bucket ("review"). */
+const SUPABASE_URL = "https://cdieihznnccxghpcqtrl.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_UPthJcnfsrolB97eyTZSGQ_mV6g6Dal";
+const FILE = "Fluoro_Course_review.html";
+const PING_MS = 2 * 60 * 1000;      // the visit is confirmed with the server every 2 minutes
+const OFFLINE_MS = 10 * 60 * 1000;  // no connection for longer than this: the course closes
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm";
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const card = $("card");
+const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: "fluororeview-auth" } });
+let email = "", lastSend = 0;
+const head = (h, s) => `<div class="top"><div class="logo">FL</div><div><h1>${esc(h)}</h1></div></div><p class="sub">${esc(s)}</p>`;
+const msg = (t, c = "bad") => { const m = $("msg"); if (m) { m.className = "msg " + c; m.textContent = t; } };
+const outRow = e => `<div class="row"><span>${esc(e || "")}</span><button type="button" class="link" id="so">Sign out</button></div>`;
+const wireOut = () => { $("so").onclick = async () => { await sb.auth.signOut(); email = ""; vEmail(); }; };
+
+function vEmail(){
+  card.innerHTML = head("Fluoroscopy course: expert review", "This is a private draft for invited reviewers. Sign in with your email. We send you a 6-digit code; no password is needed.") +
+    `<form id="f"><label for="em">Email</label><input id="em" type="email" autocomplete="email" required value="${esc(email)}"><button class="btn" id="go">Send me a code</button><div id="msg" class="msg"></div></form>`;
+  $("f").onsubmit = async ev => { ev.preventDefault(); email = $("em").value.trim().toLowerCase();
+    if (await sendCode()) vCode(); };
+}
+async function sendCode(){
+  const left = Math.ceil(60 - (Date.now() - lastSend) / 1000);
+  if (lastSend && left > 0) { msg(`Please wait ${left} s before asking for a new code.`); return false; }
+  const b = $("go"); if (b) b.disabled = true;
+  const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
+  if (b) b.disabled = false;
+  if (error) { msg("The code could not be sent: " + error.message); return false; }
+  lastSend = Date.now(); return true;
+}
+function vCode(){
+  card.innerHTML = head("Enter your code", `We sent a 6-digit code to ${email}. If it does not arrive within a minute, please check your Spam or Junk folder.`) +
+    `<form id="f"><input id="cd" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" aria-label="Code" required><button class="btn" id="vb">Sign in</button><div id="msg" class="msg"></div>
+     <div class="row"><button type="button" class="link" id="rs">Send a new code</button><button type="button" class="link" id="ot">Use another email</button></div></form>`;
+  $("cd").focus();
+  $("rs").onclick = async () => { if (await sendCode()) msg("A new code was sent.", "ok"); };
+  $("ot").onclick = () => { lastSend = 0; vEmail(); };
+  $("f").onsubmit = async ev => { ev.preventDefault(); $("vb").disabled = true;
+    const { error } = await sb.auth.verifyOtp({ email, token: $("cd").value.replace(/\D/g, ""), type: "email" });
+    $("vb").disabled = false;
+    if (error) return msg("The code is wrong or has expired. Please ask for a new code.");
+    route(); };
+}
+function vRequest(user){
+  card.innerHTML = head("Request access", "Needed once. Dr Shady Alkhazzam approves each request personally.") +
+    `<form id="f"><label for="nm">Full name *</label><input id="nm" required maxlength="80" autocomplete="name">
+     <label for="og">Organisation (optional)</label><input id="og" maxlength="120" autocomplete="organization">
+     <div class="note"><p>This course and its simulator are unpublished work, © 2026 Shady Alkhazzam. They are shared with you for review only. Please do not copy them, or share them or your sign-in code with anyone.</p>
+     <p>We keep your name, email, organisation, the times you open the course, how long it stays open, and your browser type. We use this only to manage the review. Your name and email appear lightly on the pages.</p></div>
+     <label class="chk"><input type="checkbox" id="cs"><span>I agree to keep this material confidential, and to this information being kept.</span></label>
+     <button class="btn" id="sv">Request access</button><div id="msg" class="msg"></div></form>` + outRow(user.email);
+  wireOut();
+  $("f").onsubmit = async ev => { ev.preventDefault();
+    if ($("nm").value.trim().length < 2 || !$("cs").checked) return msg("Please enter your name and tick the agreement.");
+    $("sv").disabled = true;
+    const { error } = await sb.rpc("review_request", { p_name: $("nm").value, p_org: $("og").value, p_agree: true });
+    $("sv").disabled = false;
+    if (error) return msg(error.message);
+    route(); };
+}
+function vPending(s){
+  card.innerHTML = head("Request received", "") + `<p>Thank you, ${esc(s.name)}. Dr Shady will approve your access. Please come back to this page after you hear from Dr Shady.</p>
+    <button class="btn" id="rc">Check again</button><div id="msg" class="msg"></div>` + outRow(s.email);
+  wireOut();
+  $("rc").onclick = async () => { const { data } = await sb.rpc("review_status"); if (data && data.state === "ok") route(); else msg("Not approved yet."); };
+}
+function vReady(s, note){
+  const d = new Date(s.expires_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  card.innerHTML = head("Fluoroscopy and IR course", `Welcome, ${s.name}. Your access is open until ${d}.`) +
+    `<p>This is a pilot of Level 1. It works best on a computer and needs an internet connection. The first load is about 11 MB. Your progress is saved in this browser.</p>
+     <button class="btn" id="op">Open the course</button><div id="msg" class="msg"></div>` + outRow(s.email);
+  wireOut();
+  if (note) msg(note);
+  $("op").onclick = () => openCourse(s);
+}
+function vEnded(s){
+  card.innerHTML = head("Access has ended", "") + `<p>Thank you for your review, ${esc(s.name)}. If you need more time, please contact Dr Shady.</p>` + outRow(s.email);
+  wireOut();
+}
+
+/* Put into the course before it opens: the reviewer's details and a light name + email mark (also on prints). */
+function prepare(html, s){
+  const js = v => JSON.stringify(v).replace(/</g, "\\u003c");
+  const line = esc(`${s.name} · ${s.email} · review copy`);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="520" height="300"><text x="20" y="190" transform="rotate(-22 260 150)" font-family="sans-serif" font-size="15" fill="#5b6b78" fill-opacity=".17">${line}</text></svg>`;
+  const add = `<script>window.FLUORO_USER=${js({ name: s.name, email: s.email, country: "", role: "mp" })};<\/script>` +
+    `<style>html::after{content:"";position:fixed;inset:0;z-index:2147483646;pointer-events:none;background-image:url("data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g, "%27")}");-webkit-print-color-adjust:exact;print-color-adjust:exact}</style>`;
+  return html.replace(/<head>/i, m => m + add);
+}
+async function openCourse(s){
+  card.innerHTML = `<p style="text-align:center">Loading the course…</p><div class="spin"></div>`;
+  const v = await sb.rpc("review_open", { p_device: navigator.userAgent });
+  if (v.error) return route("The course could not be opened: " + v.error.message);
+  const { data, error } = await sb.storage.from("review").download(FILE);
+  if (error || !data) return route("The course could not be loaded: " + (error ? error.message : "empty file"));
+  const f = document.createElement("iframe"); f.id = "tool"; f.title = "Fluoroscopy and IR course"; f.allow = "fullscreen";
+  f.srcdoc = prepare(await data.text(), s);
+  card.classList.add("hide"); $("foot").classList.add("hide"); document.body.classList.add("open"); document.body.appendChild(f);
+  let lastOk = Date.now(), timer = 0;
+  const close = why => { clearInterval(timer); document.removeEventListener("visibilitychange", onShow); f.remove();
+    document.body.classList.remove("open"); card.classList.remove("hide"); $("foot").classList.remove("hide"); route(why); };
+  const ping = async () => {
+    let r; try { r = await sb.rpc("review_ping", { p_visit: v.data }); } catch (e) { r = { error: e }; }
+    if (!f.isConnected) return;
+    if (!r.error && r.data === "ok") { lastOk = Date.now(); return; }
+    if (!r.error && r.data === "elsewhere") return close("The course was opened in another window or on another device, so it was closed here. Your progress is saved.");
+    if (!r.error && r.data === "ended") return close("");
+    if (Date.now() - lastOk > OFFLINE_MS) close("The connection was lost, so the course was closed. Your progress is saved in this browser.");
+  };
+  const onShow = () => { if (!document.hidden) ping(); };
+  document.addEventListener("visibilitychange", onShow);
+  timer = setInterval(ping, PING_MS);
+}
+async function route(note){
+  card.innerHTML = `<div class="spin"></div>`;
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return vEmail();
+  let r; try { r = await sb.rpc("review_status"); } catch (e) { r = { error: e }; }
+  if (r.error || !r.data) {
+    card.innerHTML = head("Connection problem", "") + `<p>${esc(note || "The page could not reach the server.")}</p><button class="btn" id="rt">Try again</button>` + outRow(session.user.email);
+    wireOut(); $("rt").onclick = () => route(); return;
+  }
+  const s = r.data;
+  if (s.state === "none") return vRequest(session.user);
+  if (s.state === "pending") return vPending(s);
+  if (s.state === "expired") return vEnded(s);
+  vReady(s, typeof note === "string" ? note : "");
+}
+route();
+</script>
+</body>
+</html>
