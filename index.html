@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Fluoroscopy course · expert review</title>
+<title>Fluoroscopy course and simulator · review</title>
 <style>
 :root{--bg:#eef2f5;--card:#fff;--ink:#132430;--mut:#566a78;--line:#d3dce3;--acc:#0f6e78;--acc2:#0b5960;--bad:#a3241b;--ok:#1d6a44}
 @media (prefers-color-scheme:dark){:root{--bg:#0d151b;--card:#141e26;--ink:#e3eaef;--mut:#9babb6;--line:#2a3946;--acc:#3fb6c0;--acc2:#5cc8d1;--bad:#f39488;--ok:#7dd6a0}}
@@ -57,7 +57,12 @@ body.open{display:block;padding:0;overflow:hidden}
    but its own session, its own list of people (review_access) and its own private bucket ("review"). */
 const SUPABASE_URL = "https://cdieihznnccxghpcqtrl.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_UPthJcnfsrolB97eyTZSGQ_mV6g6Dal";
-const FILE = "Fluoro_Course_review.html";
+const APPS = {
+  course: { file: "Fluoro_Course_review.html", n: "Fluoro Course", d: "Level 1: short cards, questions and scenarios, with the simulator on the same page", mb: 11,
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5 12 5l10 4.5-10 4.5L2 9.5z"/><path d="M6 11.3V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.7"/><path d="M22 9.5V14"/></svg>' },
+  sim: { file: "Fluoro_Simulator_review.html", n: "Fluoro Simulator", d: "The simulator alone: settings, patient dose, image quality and staff dose", mb: 4,
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4a8 8 0 0 0 0 16"/><rect x="9" y="2.5" width="8" height="3" rx="1"/><rect x="9" y="18.5" width="6" height="3" rx="1"/><path d="M12.5 7.5v9" stroke-dasharray="1.6 2"/><path d="M7.5 12h14"/></svg>' }
+};
 const PING_MS = 2 * 60 * 1000;      // the visit is confirmed with the server every 2 minutes
 const OFFLINE_MS = 10 * 60 * 1000;  // no connection for longer than this: the course closes
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm";
@@ -73,7 +78,7 @@ const outRow = e => `<div class="row"><span>${esc(e || "")}</span><button type="
 const wireOut = () => { $("so").onclick = async () => { await sb.auth.signOut(); email = ""; vEmail(); }; };
 
 function vEmail(){
-  card.innerHTML = head("Fluoroscopy course: expert review", "This is a private draft for invited reviewers. Sign in with your email. We send you a 6-digit code; no password is needed.") +
+  card.innerHTML = head("Fluoroscopy course and simulator: review", "These are pilot versions for invited reviewers. Sign in with your email. We send you a 6-digit code; no password is needed.") +
     `<form id="f"><label for="em">Email</label><input id="em" type="email" autocomplete="email" required value="${esc(email)}"><button class="btn" id="go">Send me a code</button><div id="msg" class="msg"></div></form>`;
   $("f").onsubmit = async ev => { ev.preventDefault(); email = $("em").value.trim().toLowerCase();
     if (await sendCode()) vCode(); };
@@ -104,7 +109,7 @@ function vRequest(user){
   card.innerHTML = head("Request access", "Needed once. Dr Shady Alkhazzam approves each request personally.") +
     `<form id="f"><label for="nm">Full name *</label><input id="nm" required maxlength="80" autocomplete="name">
      <label for="og">Organisation (optional)</label><input id="og" maxlength="120" autocomplete="organization">
-     <label class="chk"><input type="checkbox" id="cs"><span>I agree that my name, email, organisation, browser type and the times I use the course are kept, and used only for this review.</span></label>
+     <label class="chk"><input type="checkbox" id="cs"><span>I agree that my name, email, organisation, browser type and the times I use the tools are kept, and used only for this review.</span></label>
      <button class="btn" id="sv">Request access</button><div id="msg" class="msg"></div></form>` + outRow(user.email);
   wireOut();
   $("f").onsubmit = async ev => { ev.preventDefault();
@@ -123,52 +128,64 @@ function vPending(s){
 }
 function vReady(s, note){
   const d = new Date(s.expires_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
-  card.innerHTML = head("Fluoroscopy and IR course", `Welcome, ${s.name}. Your access is open until ${d}.`) +
-    `<p>This is a pilot of Level 1. It works best on a computer and needs an internet connection. The first load is about 11 MB. Your progress is saved in this browser.</p>
-     <button class="btn" id="op">Open the course</button><div id="msg" class="msg"></div>` + outRow(s.email);
+  card.classList.add("wide");
+  card.innerHTML = head("Choose a tool", `Welcome, ${s.name}. Your access is open until ${d}.`) +
+    `<div class="apps">${Object.entries(APPS).map(([k, a]) => `<button type="button" class="app ${k}" data-k="${k}"><span class="ic">${a.icon}</span><span class="tx"><b>${a.n}</b><span class="ds">${a.d}</span></span><span class="chev" aria-hidden="true">\u203a</span></button>`).join("")}</div>
+     <div id="msg" class="msg"></div><p class="sub" style="margin:0">These are pilot versions. They work best on a computer and need an internet connection.</p>` + outRow(s.email);
   wireOut();
   if (note) msg(note);
-  $("op").onclick = () => openCourse(s);
+  card.querySelectorAll(".app").forEach(b => { b.onclick = () => openTool(b.dataset.k, s); });
 }
 function vEnded(s){
   card.innerHTML = head("Access has ended", "") + `<p>Thank you for your review, ${esc(s.name)}. If you need more time, please contact Dr Shady.</p>` + outRow(s.email);
   wireOut();
 }
 
-/* Put into the course before it opens: the reviewer's details and a light name + email mark (also on prints). */
-function prepare(html, s){
+/* Put into the tool before it opens: the reviewer's details, a light name + email mark (also on prints) and the way back to
+   the list. The simulator has its own "Tools" button; the course gets one. The simulator's saved choices (keys "fluoro.*")
+   get their own prefix, so they never mix with the live Fluoro simulator in the same browser. */
+function prepare(html, s, k){
   const js = v => JSON.stringify(v).replace(/</g, "\\u003c");
   const line = esc(`${s.name} · ${s.email} · review copy`);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="520" height="300"><text x="20" y="190" transform="rotate(-22 260 150)" font-family="sans-serif" font-size="15" fill="#5b6b78" fill-opacity=".17">${line}</text></svg>`;
   const add = `<script>window.FLUORO_USER=${js({ name: s.name, email: s.email, country: "", role: "mp" })};<\/script>` +
     `<style>html::after{content:"";position:fixed;inset:0;z-index:2147483646;pointer-events:none;background-image:url("data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g, "%27")}");-webkit-print-color-adjust:exact;print-color-adjust:exact}</style>`;
-  return html.replace(/<head>/i, m => m + add);
+  const store = `<script>(function(){try{var S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;function k(x){x=String(x);return x.indexOf("fluoro.")===0?"flreview."+x:x}` +
+    `S.getItem=function(x){return g.call(this,k(x))};S.setItem=function(x,v){return s.call(this,k(x),v)};S.removeItem=function(x){return r.call(this,k(x))}}catch(e){}})();<\/script>`;
+  const back = `<script>document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#flgate-home")){e.preventDefault();e.stopPropagation();parent.postMessage("review-menu","*")}},true);` +
+    (k === "course" ? `document.addEventListener("DOMContentLoaded",function(){var b=document.createElement("button");b.type="button";b.id="flgate-home";b.textContent="\u2630 Tools";b.title="Back to the list of tools";` +
+      `b.style.cssText="position:fixed;left:10px;bottom:10px;z-index:2147483645;height:34px;padding:0 12px;border:0;border-radius:999px;background:#0f6e78;color:#fff;font:600 13px system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer";document.body.appendChild(b)});` : "") + `<\/script>`;
+  return html.replace(/<head>/i, m => m + add + back + (k === "sim" ? store : ""));
 }
-async function openCourse(s){
-  card.innerHTML = `<p style="text-align:center">Loading the course…</p><div class="spin"></div>`;
-  const v = await sb.rpc("review_open", { p_device: navigator.userAgent });
-  if (v.error) return route("The course could not be opened: " + v.error.message);
-  const { data, error } = await sb.storage.from("review").download(FILE);
-  if (error || !data) return route("The course could not be loaded: " + (error ? error.message : "empty file"));
-  const f = document.createElement("iframe"); f.id = "tool"; f.title = "Fluoroscopy and IR course"; f.allow = "fullscreen";
-  f.srcdoc = prepare(await data.text(), s);
+async function openTool(k, s){
+  const a = APPS[k]; card.classList.remove("wide");
+  card.innerHTML = `<p style="text-align:center">Loading the ${a.n} (about ${a.mb} MB)…</p><div class="spin"></div>`;
+  const v = await sb.rpc("review_open", { p_device: a.n + " | " + navigator.userAgent });
+  if (v.error) return route("The tool could not be opened: " + v.error.message);
+  const { data, error } = await sb.storage.from("review").download(a.file);
+  if (error || !data) return route("The tool could not be loaded: " + (error ? error.message : "empty file"));
+  const f = document.createElement("iframe"); f.id = "tool"; f.title = a.n; f.allow = "fullscreen";
+  f.srcdoc = prepare(await data.text(), s, k);
   card.classList.add("hide"); $("foot").classList.add("hide"); document.body.classList.add("open"); document.body.appendChild(f);
   let lastOk = Date.now(), timer = 0;
-  const close = why => { clearInterval(timer); document.removeEventListener("visibilitychange", onShow); f.remove();
+  const close = why => { clearInterval(timer); document.removeEventListener("visibilitychange", onShow); window.removeEventListener("message", onMenu); f.remove();
     document.body.classList.remove("open"); card.classList.remove("hide"); $("foot").classList.remove("hide"); route(why); };
   const ping = async () => {
     let r; try { r = await sb.rpc("review_ping", { p_visit: v.data }); } catch (e) { r = { error: e }; }
     if (!f.isConnected) return;
     if (!r.error && r.data === "ok") { lastOk = Date.now(); return; }
-    if (!r.error && r.data === "elsewhere") return close("The course was opened in another window or on another device, so it was closed here. Your progress is saved.");
+    if (!r.error && r.data === "elsewhere") return close("A tool was opened in another window or on another device, so this one was closed. Your progress is saved.");
     if (!r.error && r.data === "ended") return close("");
-    if (Date.now() - lastOk > OFFLINE_MS) close("The connection was lost, so the course was closed. Your progress is saved in this browser.");
+    if (Date.now() - lastOk > OFFLINE_MS) close("The connection was lost, so the tool was closed. Your progress is saved in this browser.");
   };
   const onShow = () => { if (!document.hidden) ping(); };
+  const onMenu = e => { if (e.source === f.contentWindow && e.data === "review-menu") { ping(); close(""); } };
+  window.addEventListener("message", onMenu);
   document.addEventListener("visibilitychange", onShow);
   timer = setInterval(ping, PING_MS);
 }
 async function route(note){
+  card.classList.remove("wide");
   card.innerHTML = `<div class="spin"></div>`;
   const { data: { session } } = await sb.auth.getSession();
   if (!session) return vEmail();
