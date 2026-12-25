@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Course check</title>
+<style>
+:root{--bg:#eef2f5;--card:#fff;--soft:#f5f8fa;--ink:#132430;--mut:#566a78;--line:#d3dce3;--acc:#0f6e78;--acc2:#0b5960;--on:#fff;--bad:#b3261e;--badbg:#fdeceb;--ok:#1b7a45;--okbg:#e6f4ec;--warn:#8a5a00;--warnbg:#fdf3dc;--must:#b34700;--late:#1f5fa8}
+@media (prefers-color-scheme:dark){:root{--bg:#0d151b;--card:#141e26;--soft:#1a2630;--ink:#e3eaef;--mut:#9babb6;--line:#2a3946;--acc:#3fb6c0;--acc2:#5cc8d1;--on:#0d151b;--bad:#f39488;--badbg:#3a1d1b;--ok:#7dd6a0;--okbg:#16331f;--warn:#e9bd62;--warnbg:#352a12;--must:#f5a266;--late:#8fbcf2}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn{padding:9px 16px;border:1px solid var(--acc);border-radius:8px;background:var(--acc);color:var(--on);font-weight:600;cursor:pointer}
+.btn:hover{background:var(--acc2)}.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;color:var(--acc);border-color:var(--line)}
+.link{background:none;border:0;color:var(--acc);cursor:pointer;padding:4px 0;text-decoration:underline}
+.msg{font-size:14px;min-height:1.4em;margin-top:6px}.ck .msg:empty{display:none}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+.small{font-size:14px;color:var(--mut)}
+.gate{max-width:440px;margin:12vh auto 0;padding:26px 24px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.gate h1{font-size:20px;margin:0 0 6px}.gate label{display:block;font-weight:600;font-size:14px;margin:14px 0 5px}.gate .btn{width:100%;margin-top:16px}
+.code{font:600 26px/1.2 ui-monospace,Consolas,monospace;letter-spacing:.4em;text-align:center;direction:ltr}
+.spin{width:30px;height:30px;border:3px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:s 1s linear infinite;margin:18px auto}@keyframes s{to{transform:rotate(360deg)}}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.in{max-width:1180px;margin:0 auto;padding:10px 16px}
+.hr{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}.hr h1{font-size:17px;margin:0}.sp{flex:1}
+.bar{height:8px;border-radius:9px;background:var(--badbg);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--ok);width:0}
+.flt{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px;margin:14px 0}
+.flt label{font-size:13px;color:var(--mut)}.flt select,.flt input{padding:7px 9px;font-size:15px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 16px;scroll-margin-top:90px}
+.it>.tags{padding:12px 18px 0;margin:0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 340px;border-top:1px solid var(--line)}.it>.tags+.row{border-top:0}
+.row .tx{padding:14px 18px;min-width:0}.row .ck{padding:14px 16px;background:var(--soft);border-inline-start:4px solid var(--c);min-width:0}.row:last-child .ck{border-end-end-radius:12px}
+.row{--c:var(--bad)}.row.ok{--c:var(--ok)}.row.must{--c:var(--must)}.row.later{--c:var(--late)}
+@media(max-width:820px){.row{grid-template-columns:minmax(0,1fr)}.row .ck{border-inline-start:0;border-top:4px solid var(--c)}}
+.ph{font-weight:600;font-size:14.5px;margin:0 0 8px}
+.tags{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13.5px;color:var(--mut);margin-bottom:8px}.tags b{color:var(--ink)}
+.tx h2{font-size:18px;line-height:1.5;margin:4px 0 10px}.tx p{margin:0 0 10px}
+.opts{list-style:none;padding:0;margin:0 0 12px}.opts li{display:flex;gap:10px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px}.opts li>b{flex:none}
+.opts li.r{border-color:var(--ok);background:var(--okbg);font-weight:600}.opts small{font-weight:600;color:var(--ok);margin-inline-start:auto;flex:none}
+.why{padding:10px 12px;background:var(--soft);border-radius:8px}
+.pics img{display:block;max-width:100%;height:auto;margin:0 0 10px;background:#fff;border-radius:8px;border:1px solid var(--line)}
+details{margin:0 0 10px}summary{cursor:pointer;color:var(--acc);font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.intro h3{font-size:16px;margin:18px 0 6px}.intro ul{margin:0 0 10px;padding-inline-start:20px}.tw{overflow-x:auto}.tw table{min-width:560px}.by{display:block;font-size:13.5px;padding:1px 0;white-space:nowrap}
+@media(max-width:820px){.tw table{min-width:0}.tw tr:first-child{display:none}.tw tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}.tw td{display:block;border:0;padding:2px 0}.tw td[data-h]::before{content:attr(data-h) ": ";color:var(--mut);font-size:13.5px}}
+.other{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.stt{font-weight:700;color:var(--c);margin-bottom:8px}
+.vs{display:grid;gap:6px}.v{--c:var(--ok);display:flex;gap:9px;align-items:center;text-align:start;width:100%;min-height:44px;padding:8px 12px;border:2px solid var(--c);border-radius:9px;background:var(--card);color:var(--c);font-weight:650;font-size:15.5px;line-height:1.35;cursor:pointer}
+.v.must{--c:var(--must)}.v.later{--c:var(--late)}.v::before{content:"";flex:none;width:15px;height:15px;border:2px solid currentColor;border-radius:50%}
+.v.on{background:var(--c);color:var(--on)}.v.on::before{background:currentColor;box-shadow:inset 0 0 0 2px var(--c)}.v:disabled{opacity:.6}
+.ck textarea{margin-bottom:8px;min-height:74px;resize:vertical}.ck .send{margin-top:2px;width:100%;padding:7px 12px}
+.nt{margin-top:10px;padding:9px 11px;background:var(--card);border:1px solid var(--line);border-radius:8px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.nt.done{opacity:.65}.nt .m{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;font-size:13px;color:var(--mut);white-space:normal}.nt .m .link{font-size:13px;padding:0}
+.st{list-style:none;margin:12px 0 0;padding:0;font-size:14px}.st li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid var(--line)}
+.cm{color:var(--must);font-weight:600}.cl{color:var(--late);font-weight:600}.y{color:var(--ok);font-weight:600}.n{color:var(--bad);font-weight:600}.w{color:var(--warn);font-weight:600}
+.pre{margin-top:10px;padding:9px 11px;border-radius:8px;background:var(--warnbg);font-size:14.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.pg{display:flex;gap:12px;align-items:center;justify-content:center;margin:20px 0 40px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 16px;overflow-x:auto}.panel h2{font-size:18px;margin:0 0 8px}
+.pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end;margin-top:12px}.pf label{font-size:14px}
+</style>
+</head>
+<body><div id="root"><div class="spin" style="margin-top:20vh"></div></div>
+<script type="module">
+/* Check page for the cards and questions of a course. Supabase project: ct-sim-study. Own tables (cr_...), own private bucket (course-check).
+   Built from page.tpl.html in the private repository, tools in shared/review-page. */
+const SUPABASE_URL = "https://fvuktybcrvnxomiunszg.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_3ctpbqHGQhlPa3enB3f2oA_Lthr_DgF";
+const COURSE = "ct", FILE = "ct/ct_course.json", OWNER_FILE = "owner/ct_first_checks.json", PER = 20;
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm";
+const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: "coursecheck-auth" } });
+const root = document.getElementById("root"), $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+// Arabic text: every run of Latin letters and numbers ("100 kV", "1 ÷ √mA") is kept in its own left-to-right order
+const RUN = (() => { const c = "A-Za-z0-9√µμλΔσ", w = `[${c}](?:[${c}²³⁻¹°%'’_]|[.,:·/–-](?=[${c}]))*`, g = `\\([${c}²³°%.,:·/×÷=+−– -]*\\)[²³]?`, s = "[−+±≈~<>≤≥-]";
+  return new RegExp(`(?:(?<=^|[\\s(«])${s})?(?:${w}|${g})(?:(?: ?[×÷=+−/<>≤≥≈–-] ?| )?(?:${s}?${w}|${g}))*`, "g"); })();
+// a formula that goes on in Arabic words ("400 مم ÷ 512 = 0.78 مم") follows the Arabic direction, so only its parts are kept together
+const art = s => { s = String(s ?? ""); const B = x => `<bdi dir="ltr">${esc(x)}</bdi>`; if (!/[\u0600-\u06FF]/.test(s)) return B(s); let o = "", k = 0;
+  for (const m of s.matchAll(RUN)) { const a = s.slice(k, m.index), z = s.slice(m.index + m[0].length), cut = /[×÷=+−\/-]\s*$/.test(a) || /√$/.test(m[0]) || /^ ?[×÷=+−\/]/.test(z) || /^ (?!و)[\u0621-\u064A]/.test(z) || /^\([^\d]*\)/.test(m[0]);
+    o += esc(a) + (cut ? m[0].split(/( [×÷=+−\/≈<>≤≥-] )(?![^(]*\))/).map((x, j) => j % 2 ? x === " - " || x === " / " ? `&rlm;${esc(x)}&rlm;` : esc(x) : x ? B(x) : "").join("") : B(m[0])); k = m.index + m[0].length; }
+  return o + esc(s.slice(k)); };
+const T = {
+ en: { title: "Course check", in: "Sign in with your email. We send you a code; no password is needed.", email: "Email", send: "Send me a code", code: "Enter your code", sent: "We sent a code to {e}. If it does not arrive within a minute, please look in your Spam or Junk folder.", enter: "Sign in", again: "Send a new code", other: "Use another email", wait: "Please wait {s} s before you ask for a new code.", badcode: "The code is wrong or has expired. Please ask for a new code.", nosend: "The code could not be sent: ", no: "No access yet", nox: "The address {e} is not on the list of checkers. Please tell Dr Shady which email you use.", out: "Sign out", load: "Loading the cards…", fail: "The page could not reach the server.", retry: "Try again",
+  prog: "{a} of {b} parts checked", sec: "Section", lvl: "Level", topic: "Topic", state: "Show", find: "Search", all: "All", s_no: "Something is still not checked", s_yes: "All parts checked", s_must: "Change needed", s_later: "Improvement, can wait", s_note: "With notes", s_chg: "Changed after the check", s_first: "With a remark from the first check",
+  intro: "Introduction", i_ab: "About the course", i_who: "For whom", i_lv: "Levels", i_what: "Content", i_n: "Practice and test", i_pass: "Pass mark (share of the topics)", i_time: "Estimated time", i_id: "Topics and main ideas", i_t: "Topic", i_i: "Main idea", i_by: "How it is shown",
+  card: "Teaching cards", p: "Questions: what happens if…", cq: "Clinical questions", px: "Physics questions", b: "Beginner", i: "Intermediate", a: "Advanced",
+  red: "Not checked yet", v_ok: "Approved, no change", v_must: "Change needed", v_later: "Improvement, can wait", undo: "Press the choice again to undo it.", need: "Please write what to change, then press your choice again.", ph: "Your note…", pt_txt_card: "The text", pt_txt_q: "The question, its answer and explanation", pt_txt_intro: "The introduction", pt_pic: "Picture {n}", pt_fig: "Drawing {n}", figx: "This drawing stands with {n} cards and questions. You check it once.", notesend: "Send the note", noteok: "Saved.", noteno: "Not sent. Your text is still here. ", ckno: "Not saved, please try again. ", del: "Delete", delq: "Press again to delete", old: "about an earlier version", changed: "This part changed after your check. Please check it again.",
+  rule: "Rule", why: "Why", ex: "In practice", right: "right answer", expl: "Explanation", ans: "Right answers", set: "All settings of this case", was: "before: {x}", cases: "This is one example. The course asks the same rule with other numbers in {n} cases ({v}).", shuffle: "The course shows the options in a random order.", ver: "Version {v}", prev: "Previous", next: "Next", page: "Page {a} of {b}", none: "Nothing to show with these filters.", hello: "Beside each text, picture and drawing there is a note box and three choices. Write your note, if you have one, then press a choice: both are saved together. The red line takes the colour of your choice. You can stop at any time and continue later.",
+  lang: "Text", l_ar: "Arabic", l_en: "English", l_both: "Arabic and English" },
+ ar: { title: "تدقيق الكورس", in: "سجّل الدخول ببريدك الإلكتروني. سنرسل لك رمزاً، ولا تحتاج إلى كلمة سر.", email: "البريد الإلكتروني", send: "أرسل لي الرمز", code: "اكتب الرمز", sent: "أرسلنا رمزاً إلى {e}. إذا لم يصل خلال دقيقة فابحث في مجلد Spam أو Junk.", enter: "دخول", again: "أرسل رمزاً جديداً", other: "استخدم بريداً آخر", wait: "انتظر {s} ثانية قبل طلب رمز جديد.", badcode: "الرمز خاطئ أو انتهت صلاحيته. اطلب رمزاً جديداً.", nosend: "لم يُرسل الرمز: ", no: "لا يوجد إذن بعد", nox: "البريد {e} ليس في قائمة المدققين.", out: "خروج", load: "جارٍ تحميل البطاقات…", fail: "لم تصل الصفحة إلى الخادم.", retry: "حاول مرة أخرى",
+  prog: "دُقّق {a} من {b} جزءاً", sec: "القسم", lvl: "المستوى", topic: "الموضوع", state: "اعرض", find: "بحث", all: "الكل", s_no: "بقي فيها جزء لم يُدقَّق", s_yes: "اكتمل تدقيقها", s_must: "تعديل ضروري", s_later: "تعديل تحسيني", s_note: "عليها ملاحظات", s_chg: "تغيّرت بعد التدقيق", s_first: "عليها ملاحظة من التدقيق الأول",
+  intro: "المقدمة", i_ab: "تعريف بالكورس", i_who: "الفئة المستهدفة", i_lv: "المستويات", i_what: "المحتوى", i_n: "التدريب والاختبار", i_pass: "درجة النجاح (نسبة الموضوعات)", i_time: "المدة التقديرية", i_id: "الموضوعات والأفكار الرئيسية", i_t: "الموضوع", i_i: "الفكرة الرئيسية", i_by: "طريقة العرض",
+  card: "بطاقات الشرح", p: "أسئلة: ماذا يحدث إذا…", cq: "أسئلة سريرية", px: "أسئلة الفيزياء", b: "مبتدئ", i: "متوسط", a: "متقدم",
+  red: "لم يُدقَّق بعد", v_ok: "موافق بدون تعديل", v_must: "تعديل ضروري", v_later: "تعديل تحسيني يمكن تأجيله", undo: "اضغط الخيار نفسه مرة أخرى للتراجع.", need: "اكتب التعديل المطلوب، ثم اضغط الخيار مرة أخرى.", ph: "اكتب ملاحظتك هنا", pt_txt_card: "النص", pt_txt_q: "السؤال وجوابه وشرحه", pt_txt_intro: "المقدمة", pt_pic: "الصورة {n}", pt_fig: "الرسم {n}", figx: "يظهر هذا الرسم مع {n} من البطاقات والأسئلة، وتدققه مرة واحدة فقط.", notesend: "إرسال الملاحظة", noteok: "حُفظت الملاحظة.", noteno: "لم تُرسل الملاحظة، ونصها ما زال هنا. ", ckno: "لم يُحفظ، حاول مرة أخرى. ", del: "حذف", delq: "اضغط مرة أخرى للحذف", old: "على نسخة سابقة", changed: "تغيّر هذا الجزء بعد تدقيقك. دقّقه مرة أخرى.",
+  rule: "القاعدة", why: "السبب", ex: "مثال عملي", right: "الإجابة الصحيحة", expl: "الشرح", ans: "الإجابات الصحيحة", set: "كل إعدادات هذه الحالة", was: "قبل: {x}", cases: "هذا مثال واحد. يسأل الكورس عن القاعدة نفسها بأرقام أخرى في {n} حالة ({v}).", shuffle: "يعرض الكورس الخيارات بترتيب عشوائي.", ver: "النسخة {v}", prev: "السابق", next: "التالي", page: "صفحة {a} من {b}", none: "لا توجد بطاقات بهذه الشروط.", hello: "بجانب كل نص وصورة ورسم مربع للملاحظات وثلاثة خيارات. اكتب ملاحظتك إن وُجدت ثم اضغط أحد الخيارات، فتُحفظ الملاحظة والخيار معاً، ويتحول الخط الأحمر إلى لون خيارك. يمكنك التوقف في أي وقت والمتابعة لاحقاً.",
+  lang: "لغة النص", l_ar: "العربية", l_en: "الإنجليزية", l_both: "العربية والإنجليزية",
+  o_all: "نتائج كل المدققين", o_ppl: "المدققون", o_notes: "كل الملاحظات", o_fable: "Fable (التدقيق الأول)", o_match: "تطابق العربي والإنجليزي", o_yes: "تم", o_no: "لم يتم", o_rem: "ملاحظة", o_wait: "لم يبدأ", o_chg: "تغيّرت", o_done: "عولجت", o_undone: "إلغاء «عولجت»", o_who: "المدقق", o_cnt: "دُقّق", o_n: "ملاحظات", o_seen: "آخر دخول", o_name: "الاسم", o_lang: "لغة الصفحة", o_act: "الدخول", o_on: "مفتوح", o_off: "مغلق", o_open: "افتح", o_close: "أغلق", o_add: "إضافة مدقق", o_addx: "يستطيع المدقق الدخول فور إضافته. أضف المدققين الخارجيين بعد موافقتك الأولى.", o_dl: "تنزيل الملاحظات", o_go: "افتح الجزء", o_none: "لا توجد ملاحظات بعد.", o_saved: "حُفظ.", never: "لم يدخل بعد" } };
+let UI = (navigator.language || "").startsWith("ar") ? "ar" : "en", me = null, D = null, pre = {}, checks = new Map(), notes = [], people = [], img = [], TXT = "en", page = 0, panel = "";
+const F = { sec: "", lv: "", topic: "", st: "", q: "" };
+const t = (k, p) => { let s = T[UI][k] ?? T.en[k] ?? T.ar[k] ?? k; if (p) s = s.replace(/\{(\w+)\}/g, (m, x) => p[x] ?? m); return s; };
+const setUI = l => { UI = l; document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr"; document.title = t("title"); };
+const when = x => new Date(x).toLocaleString(UI === "ar" ? "ar-u-nu-latn" : "en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+const owner = () => me.role === "owner";
+const rpc = async (fn, a) => { let r; try { r = await sb.rpc(fn, a); } catch (e) { r = { error: e }; } if (r.error) throw new Error(r.error.message || "network"); return r.data; };
+
+/* ---------- sign-in ---------- */
+let email = "", lastSend = 0;
+const gate = (h, s, b) => { root.innerHTML = `<main class="gate"><h1>${esc(h)}</h1><p class="small">${esc(s)}</p>${b}<div id="msg" class="msg" role="status"></div></main>`; };
+const say = (m, c = "bad") => { const e = $("msg"); if (e) { e.className = "msg " + c; e.textContent = m; } };
+async function sendCode() {
+  const left = Math.ceil(60 - (Date.now() - lastSend) / 1000); if (lastSend && left > 0) { say(t("wait", { s: left })); return false; }
+  const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
+  if (error) { say(t("nosend") + error.message); return false; } lastSend = Date.now(); return true;
+}
+function vEmail() {
+  gate(t("title"), t("in"), `<form id="f"><label for="em">${t("email")}</label><input id="em" type="email" dir="ltr" autocomplete="email" required value="${esc(email)}"><button class="btn" id="go">${t("send")}</button></form><button class="link" id="lg" type="button">${UI === "ar" ? "English" : "العربية"}</button>`);
+  $("lg").onclick = () => { setUI(UI === "ar" ? "en" : "ar"); vEmail(); };
+  $("f").onsubmit = async e => { e.preventDefault(); email = $("em").value.trim().toLowerCase(); $("go").disabled = true; const ok = await sendCode(); if (ok) vCode(); else $("go").disabled = false; };
+}
+function vCode() {
+  gate(t("code"), t("sent", { e: email }), `<form id="f"><input id="cd" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" aria-label="${t("code")}" required><button class="btn" id="go">${t("enter")}</button></form><button class="link" id="rs" type="button">${t("again")}</button> · <button class="link" id="ot" type="button">${t("other")}</button>`);
+  $("cd").focus(); $("rs").onclick = async () => { if (await sendCode()) say("✓", "ok"); }; $("ot").onclick = () => { lastSend = 0; vEmail(); };
+  $("f").onsubmit = async e => { e.preventDefault(); $("go").disabled = true; const { error } = await sb.auth.verifyOtp({ email, token: $("cd").value.replace(/\D/g, ""), type: "email" }); if (error) { $("go").disabled = false; return say(t("badcode")); } start(); };
+}
+const signOut = async () => { await sb.auth.signOut(); me = D = null; email = ""; lastSend = 0; vEmail(); };
+const file = async name => { const { data: { session } } = await sb.auth.getSession();
+  const r = await fetch(`${SUPABASE_URL}/storage/v1/object/authenticated/course-check/${name}`, { headers: { Authorization: "Bearer " + session.access_token, apikey: SUPABASE_ANON_KEY }, cache: "no-cache" });
+  if (!r.ok) throw new Error(name + ": " + r.status); return r.json(); };
+async function start() {
+  root.innerHTML = `<div class="spin" style="margin-top:20vh"></div>`;
+  const { data: { session } } = await sb.auth.getSession(); if (!session) return vEmail();
+  try {
+    me = await rpc("cr_me");
+    if (!me) { gate(t("no"), t("nox", { e: session.user.email }), `<button class="btn" id="so">${t("out")}</button>`); $("so").onclick = signOut; return; }
+    setUI(me.lang); TXT = me.lang;
+    root.innerHTML = `<p style="text-align:center;margin-top:20vh">${t("load")}</p><div class="spin"></div>`;
+    const [d] = await Promise.all([file(FILE), refresh()]); D = d;
+    if (owner()) pre = await file(OWNER_FILE).catch(() => ({}));
+    img = D.images.map(b => URL.createObjectURL(new Blob([Uint8Array.from(atob(b), c => c.charCodeAt(0))], { type: "image/webp" })));
+    setParts(); D.items.forEach((it, i) => { it.n = i + 1; it.s = JSON.stringify([it.id, it.en, it.ar, it.topic]).toLowerCase(); });
+    try { page = +sessionStorage.getItem("cc.page") || 0; } catch (e) {}
+    main();
+  } catch (e) { gate(t("fail"), e.message, `<button class="btn" id="rt">${t("retry")}</button><button class="link" id="so">${t("out")}</button>`); $("rt").onclick = start; $("so").onclick = signOut; }
+}
+async function refresh() { const r = await rpc("cr_load", { p_course: COURSE }); checks = new Map(r.checks.map(c => [c.i + "\n" + c.e, c])); notes = r.notes; people = r.people || []; }
+
+/* ---------- state ---------- */
+// a part = what gets one choice: the text of an item, each of its pictures, each drawing (a drawing stands with many items and is checked once)
+let PARTS = new Map(), FIGN = {};
+const setParts = () => { PARTS = new Map(); FIGN = {}; const add = (k, h, kind, it, n) => { if (!PARTS.has(k)) PARTS.set(k, { k, h, kind, it, n }); return PARTS.get(k); };
+  D.items.forEach(it => { it.parts = [add(it.id, it.hash, "txt", it), ...(it.pich || []).map((h, n) => add(`${it.id}#pic${n + 1}`, h, "pic", it, n)), ...(it.figid || []).map(f => { FIGN[f] = (FIGN[f] || 0) + 1; return add("fig:" + f, D.figs[f], "fig", it, f); })]; }); };
+const VD = ["ok", "must", "later"], VC = { ok: "y", must: "cm", later: "cl" };
+const ck = (p, e = me.email) => checks.get(p.k + "\n" + e), vOf = (p, e) => { const c = ck(p, e); return c && c.h === p.h ? c.v : ""; }, isChg = (p, e) => { const c = ck(p, e); return !!c && c.h !== p.h; };
+const nOf = p => notes.filter(n => n.i === p.k);
+const first = p => { const x = pre[p.k]; return x && x.hash === p.h ? x : null; };
+const hasRem = p => { const x = first(p); return !!x && [x.fable, x.match].some(y => y && !y.ok); };
+const anyV = (p, v) => owner() ? people.some(q => vOf(p, q.email) === v) : vOf(p) === v;
+const inState = it => { const P = it.parts, s = F.st; return !s || (s === "yes" ? P.every(p => vOf(p)) : P.some(s === "no" ? p => !vOf(p) : s === "chg" ? p => isChg(p) : s === "first" ? hasRem : s === "note" ? p => nOf(p).length : p => anyV(p, s))); };
+const list = () => D.items.filter(it => (!F.sec || it.type === F.sec) && (!F.lv || it.lv.includes(F.lv)) && (!F.topic || it.topic.en === F.topic) && (!F.q || it.s.includes(F.q.toLowerCase())) && inState(it));
+
+/* ---------- main view ---------- */
+const sel = (id, label, opts, v) => `<label>${label}<select id="${id}">${opts.map(([a, b]) => `<option value="${esc(a)}"${a === v ? " selected" : ""}>${esc(b)}</option>`).join("")}</select></label>`;
+function main() {
+  root.innerHTML = `<header><div class="in"><div class="hr"><h1>${esc(t("title"))}: ${esc(D.course)}</h1><span class="small">${t("ver", { v: esc(D.version) })}</span><span class="sp"></span>
+    ${owner() ? ["all", "notes", "ppl"].map(k => `<button class="btn ghost" data-panel="${k}" aria-expanded="false">${t("o_" + k)}</button>`).join("") : ""}<span class="small">${esc(me.name)}</span><button class="link" id="so">${t("out")}</button></div>
+    <div class="hr small"><b id="cnt"></b></div><div class="bar"><i id="pb"></i></div></div></header>
+    <main class="in"><div id="panel"></div><p class="small">${t("hello")}</p><div class="flt" id="flt"></div><div id="list"></div><nav class="pg" id="pg"></nav></main>`;
+  $("so").onclick = signOut;
+  root.querySelectorAll("[data-panel]").forEach(b => b.onclick = async () => { panel = panel === b.dataset.panel ? "" : b.dataset.panel; if (panel) await refresh().catch(() => {}); drawPanel(); prog(); if (panel) window.scrollTo({ top: 0 }); });
+  filters(); draw(); drawPanel();
+}
+function filters() {
+  const tp = [...new Map(D.items.filter(i => !F.sec || i.type === F.sec).map(i => [i.topic.en, i.topic[UI] || i.topic.en]))];
+  if (F.topic && !tp.some(x => x[0] === F.topic)) F.topic = "";
+  $("flt").innerHTML = sel("f_sec", t("sec"), [["", t("all")], ...["intro", "card", "p", "cq", "px"].filter(k => D.items.some(i => i.type === k)).map(k => [k, `${t(k)} (${D.items.filter(i => i.type === k).length})`])], F.sec) +
+    sel("f_topic", t("topic"), [["", t("all")], ...tp], F.topic) + sel("f_lv", t("lvl"), [["", t("all")], ["b", t("b")], ["i", t("i")], ["a", t("a")]], F.lv) +
+    sel("f_st", t("state"), [["", t("all")], ["no", t("s_no")], ["yes", t("s_yes")], ["must", t("s_must")], ["later", t("s_later")], ["note", t("s_note")], ["chg", t("s_chg")], ...(owner() ? [["first", t("s_first")]] : [])], F.st) +
+    (me.lang === "ar" ? sel("f_txt", t("lang"), [["ar", t("l_ar")], ["en", t("l_en")], ["both", t("l_both")]], TXT) : "") + `<label>${t("find")}<input id="f_q" type="search" value="${esc(F.q)}"></label>`;
+  for (const k of ["sec", "topic", "lv", "st"]) $("f_" + k).onchange = e => { F[k] = e.target.value; page = 0; if (k === "sec") filters(); draw(); };
+  if ($("f_txt")) $("f_txt").onchange = e => { TXT = e.target.value; draw(); };
+  let tm; $("f_q").oninput = e => { clearTimeout(tm); tm = setTimeout(() => { F.q = e.target.value.trim(); page = 0; draw(); }, 250); };
+}
+function prog() { const a = [...PARTS.values()].filter(p => vOf(p)).length, b = PARTS.size; $("cnt").textContent = t("prog", { a, b }); $("pb").style.width = 100 * a / b + "%"; }
+function draw() {
+  const L = list(), P = Math.max(1, Math.ceil(L.length / PER)); page = Math.min(page, P - 1); try { sessionStorage.setItem("cc.page", page); } catch (e) {}
+  prog(); PAINT.clear(); $("list").innerHTML = L.length ? "" : `<p>${t("none")}</p>`;
+  L.slice(page * PER, page * PER + PER).forEach(it => $("list").append(itemEl(it)));
+  $("pg").innerHTML = P > 1 ? `<button class="btn ghost" id="pp"${page ? "" : " disabled"}>${t("prev")}</button><span>${t("page", { a: page + 1, b: P })}</span><button class="btn ghost" id="pn"${page < P - 1 ? "" : " disabled"}>${t("next")}</button>` : "";
+  const mv = d => () => { page += d; draw(); $("flt").scrollIntoView(); }; if ($("pp")) { $("pp").onclick = mv(-1); $("pn").onclick = mv(1); }
+}
+const LV = lv => [...lv].map(x => t(x)).join(UI === "ar" ? "، " : ", ");
+function text(it, l) {
+  const x = it[l] || it.en; if (!x) return ""; const W = k => esc(T[l][k]), E = l === "ar" ? art : esc, at = l === "ar" ? 'dir="rtl" lang="ar"' : 'dir="ltr" lang="en"';
+  if (it.type === "intro") { const tb = (h, R) => `<div class="tw"><table><tr>${h.map(k => `<th>${W(k)}</th>`).join("")}</tr>${R.map(c => `<tr>${c.map((v, i) => `<td${i ? ` data-h="${W(h[i])}"` : ""}>${v}</td>`).join("")}</tr>`).join("")}</table></div>`, ul = a => `<ul>${a.map(s => `<li>${E(s)}</li>`).join("")}</ul>`;
+    return `<div ${at} class="intro"><h2>${E(x.h)}</h2><h3>${W("i_ab")}</h3><p>${E(x.about)}</p><p class="small">${E(x.size)}</p><h3>${W("i_who")}</h3>${ul(x.who)}<h3>${W("i_lv")}</h3>${tb(["lvl", "i_what", "i_n", "i_pass", "i_time"], x.lv.map(c => c.map(E)))}<h3>${W("i_time")}</h3>${ul(x.time)}<h3>${W("i_id")}</h3>${tb(["i_t", "i_i", "i_by"], x.ideas.map(([i, tp, by]) => [E(tp), `<b>${E(i)}</b>`, by.map(b => `<span class="by">${E(b)}</span>`).join("")]))}</div>`; }
+  if (it.type === "card") return `<div ${at}><h2>${E(x.rule)}</h2><p><b>${W("why")}:</b> ${E(x.why)}</p><p><b>${W("ex")}:</b> ${E(x.ex)}</p></div>`;
+  if (it.type === "p") return `<div ${at}><p class="small">${E(x.dev)} · ${E(x.prot)}</p><p>${E(x.story)}</p><h2>${E(x.ask)}</h2>
+    <p><b>${W("ans")}:</b></p><ul class="opts">${x.q.map((q, i) => `<li class="r"><span>${E(q)}</span><small>${E(x.r[i])}</small></li>`).join("")}</ul><p class="why"><b>${W("expl")}:</b> ${E(x.w)}</p>
+    <details><summary>${W("set")}</summary><table>${x.set.map(([a, b, c]) => `<tr><th>${E(a)}</th><td>${E(b)}${c ? ` <span class="w">(${W("was").replace("{x}", () => E(c))})</span>` : ""}</td></tr>`).join("")}</table></details><p class="small">${W("cases").replace("{n}", it.n_cases).replace("{v}", () => E(it.vendors.join(l === "ar" ? "، " : ", ")))}</p></div>`;
+  return `<div ${at}><h2>${E(x.s)}</h2><ol class="opts">${x.o.map((o, i) => `<li${i === it.a ? ' class="r"' : ""}><b>${"ABCD"[i]}</b><span>${E(o)}</span>${i === it.a ? `<small>${W("right")}</small>` : ""}</li>`).join("")}</ol><p class="why"><b>${W("expl")}:</b> ${E(x.w)}</p><p class="small">${W("shuffle")}</p></div>`;
+}
+const PAINT = new Map(); // a drawing can stand twice on one page: both boxes are painted
+const draftKey = p => "cc.draft." + p.k;
+const partName = p => p.kind === "txt" ? t(p.it.type === "card" || p.it.type === "intro" ? "pt_txt_" + p.it.type : "pt_txt_q") : t("pt_" + p.kind, { n: p.kind === "pic" ? (p.it.pich.length > 1 ? p.n + 1 : "") : p.n }).trim();
+function itemEl(it) {
+  const el = document.createElement("article"); el.className = "it"; el.id = "it" + it.n;
+  el.innerHTML = `<div class="tags"><b>${it.n}</b><span>${t(it.type)}</span><span>${(UI === "ar" ? art : esc)(it.topic[UI] || it.topic.en)}</span>${it.lv ? `<span>${LV(it.lv)}</span>` : ""}</div>`;
+  it.parts.forEach(p => el.append(rowEl(it, p))); return el;
+}
+function rowEl(it, p) {
+  const el = document.createElement("section"), L = TXT === "both" ? ["ar", "en"] : [TXT], name = partName(p); el.dataset.k = p.k; el.setAttribute("aria-label", name);
+  const im = a => a.map(i => `<img src="${img[i]}" alt="" loading="lazy">`).join("");
+  const pics = p.kind === "pic" ? L.map(l => (it.pic[l] || it.pic.en)[p.n]) : p.kind === "fig" ? L.map(l => (l === "ar" && it.figar || it.fig)[it.figid.indexOf(p.n)]) : [];
+  const uniq = [...new Set(pics)];
+  el.innerHTML = `<div class="tx">${p.kind === "txt" ? L.map((l, i) => i ? `<div class="other">${text(it, l)}</div>` : text(it, l)).join("")
+      : p.kind === "pic" ? `<p class="ph">${name}</p><div class="pics">${im(uniq)}</div>`
+      : `<details${vOf(p) ? "" : " open"}><summary>${name}</summary><p class="small">${FIGN[p.n] > 1 ? t("figx", { n: FIGN[p.n] }) : ""}</p><div class="pics">${im(uniq)}</div></details>`}</div>
+    <div class="ck"><div class="stt" role="status"></div><textarea maxlength="4000" dir="auto" aria-label="${t("ph")} (${name})" placeholder="${t("ph")}"></textarea>
+    <div class="vs" role="group" aria-label="${name}">${VD.map(v => `<button type="button" class="v ${v}" data-v="${v}">${t("v_" + v)}</button>`).join("")}</div><div class="msg c" role="status"></div>
+    <button type="button" class="btn ghost send">${t("notesend")}</button><div class="msg m" role="status"></div><div class="ns"></div><div class="os"></div></div>`;
+  const cm = el.querySelector(".c"), ta = el.querySelector("textarea"), sd = el.querySelector(".send"), nm = el.querySelector(".m"), vb = [...el.querySelectorAll(".v")];
+  const set = (e, s, c) => { e.className = e.className.replace(/ (bad|ok)\b/g, "") + (c ? " " + c : ""); e.textContent = s; };
+  const paint = () => { const v = vOf(p); el.className = "row" + (v ? " " + v : ""); el.querySelector(".stt").textContent = v ? "✓ " + t("v_" + v) : t("red");
+    vb.forEach(b => { b.classList.toggle("on", b.dataset.v === v); b.setAttribute("aria-pressed", b.dataset.v === v); });
+    if (!v && isChg(p)) set(cm, t("changed"), "bad"); else set(cm, v ? `${when(ck(p).t)}. ${t("undo")}` : ""); others(); };
+  const all = () => PAINT.get(p.k).forEach(f => f());
+  const others = () => {
+    const box = el.querySelector(".ns"); box.innerHTML = "";
+    nOf(p).forEach(n => { const mine = n.e === me.email, d = document.createElement("div"); d.className = "nt" + (n.d ? " done" : ""); d.dir = "auto"; d.textContent = n.b;
+      const m = document.createElement("div"); m.className = "m"; m.innerHTML = `<span>${esc(mine ? "" : nameOf(n.e))}</span><span>${when(n.t)}</span>${n.h !== p.h ? `<span>${t("old")}</span>` : ""}${mine ? `<button type="button" class="link d">${t("del")}</button>` : ""}${owner() ? `<button type="button" class="link f">${n.d ? t("o_undone") : t("o_done")}</button>` : ""}`; d.append(m);
+      const x = m.querySelector(".d"); if (x) x.onclick = async () => { if (!x.dataset.s) { x.dataset.s = 1; x.textContent = t("delq"); return; } try { await rpc("cr_note_delete", { p_id: n.id }); notes = notes.filter(y => y !== n); all(); } catch (e) { set(nm, t("ckno") + e.message, "bad"); } };
+      const f = m.querySelector(".f"); if (f) f.onclick = async () => { try { n.d = await rpc("cr_note_done", { p_id: n.id, p_done: !n.d }); all(); } catch (e) { set(nm, t("ckno") + e.message, "bad"); } };
+      box.append(d); });
+    if (owner()) { const o = pre[p.k], fr = first(p), row = (n, h) => `<li><span>${n}</span>${h}</li>`, F1 = x => o && !fr ? `<span class="w">${t("o_chg")}</span>` : !fr || !fr[x] ? `<span class="n">${t("o_wait")}</span>` : fr[x].ok ? `<span class="y">✓ ${t("o_yes")}</span>` : `<span class="w">${t("o_rem")}</span>`;
+      el.querySelector(".os").innerHTML = `<ul class="st">${p.kind === "pic" ? "" : row(t("o_fable"), F1("fable")) + row(t("o_match"), F1("match"))}${people.filter(q => q.email !== me.email).map(q => { const v = vOf(p, q.email); return row(esc(q.name), v ? `<span class="${VC[v]}">${t("v_" + v)}</span>` : isChg(p, q.email) ? `<span class="w">${t("o_chg")}</span>` : `<span class="n">${t("o_no")}</span>`); }).join("")}</ul>` +
+        (fr ? ["fable", "match"].filter(k => fr[k] && fr[k].note).map(k => `<div class="pre"><b>${t("o_" + k)}</b>${fr[k].note.split("\n").map(x => /^الاقتراح: [A-Za-z]/.test(x) ? `<div dir="ltr">${esc(x.replace("الاقتراح: ", "Proposal: "))}</div>` : `<div dir="rtl">${art(x)}</div>`).join("")}</div>`).join("") : ""); } };
+  try { ta.value = localStorage.getItem(draftKey(p)) || ""; } catch (e) {}
+  const keep = () => { sd.hidden = !ta.value.trim(); try { ta.value ? localStorage.setItem(draftKey(p), ta.value) : localStorage.removeItem(draftKey(p)); } catch (e) {} };
+  const busy = b => { ta.disabled = b; vb.forEach(x => x.disabled = b); sd.disabled = b; };
+  // the text stays in the box until the server has it
+  const sendNote = async () => { const v = ta.value.trim(); if (!v) return true;
+    try { notes.push(await rpc("cr_note", { p_course: COURSE, p_item: p.k, p_hash: p.h, p_body: v })); ta.value = ""; keep(); set(nm, t("noteok"), "ok"); all(); return true; } catch (e) { set(nm, t("noteno") + e.message, "bad"); return false; } };
+  ta.oninput = () => { keep(); set(nm, ""); }; sd.hidden = !ta.value.trim();
+  sd.onclick = async () => { busy(true); await sendNote(); busy(false); };
+  vb.forEach(b => b.onclick = async () => { const v = vOf(p) === b.dataset.v && !ta.value.trim() ? null : b.dataset.v, k = p.k + "\n" + me.email;
+    if (v && v !== "ok" && !ta.value.trim() && !nOf(p).some(n => n.e === me.email && n.h === p.h)) { set(cm, t("need"), "bad"); ta.focus(); return; }
+    busy(true);
+    if (await sendNote()) try { const at = await rpc("cr_decide", { p_course: COURSE, p_item: p.k, p_hash: p.h, p_verdict: v }); if (v) checks.set(k, { i: p.k, e: me.email, h: p.h, v, t: at }); else checks.delete(k); all(); prog(); }
+      catch (e) { set(cm, t("ckno") + e.message, "bad"); }
+    busy(false); });
+  if (!PAINT.has(p.k)) PAINT.set(p.k, []); PAINT.get(p.k).push(paint); paint(); return el;
+}
+
+/* ---------- owner panels (Arabic) ---------- */
+const nameOf = e => (people.find(p => p.email === e) || {}).name || e;
+const plain = p => { const it = p.it, x = it.en, a = it.type === "intro" ? x.h : it.type === "card" ? x.rule : it.type === "p" ? x.story + " " + x.ask : x.s; return p.kind === "txt" ? a : p.kind === "pic" ? `[picture ${p.n + 1}] ${a}` : `[drawing ${p.n}]`; };
+function drawPanel() {
+  const P = $("panel"); if (!P) return; root.querySelectorAll("[data-panel]").forEach(b => b.setAttribute("aria-expanded", b.dataset.panel === panel)); const by = PARTS, AP = [...PARTS.values()];
+  if (panel === "all") {
+    const td = (a, c) => `<td class="${c || ""}">${a}</td>`, fr = k => { const B = AP.filter(p => p.kind !== "pic"), A = B.map(first).filter(p => p && p[k]); return `<tr><td>${t("o_" + k)}</td><td>${A.length} / ${B.length}</td><td class="y">${A.filter(p => p[k].ok).length}</td><td colspan="2">${t("o_rem")}: ${A.filter(p => !p[k].ok).length}</td><td></td><td></td></tr>`; };
+    P.innerHTML = `<section class="panel"><h2>${t("o_all")}</h2><table><tr><th>${t("o_who")}</th><th>${t("o_cnt")}</th><th>${t("v_ok")}</th><th>${t("s_must")}</th><th>${t("s_later")}</th><th>${t("o_n")}</th><th>${t("o_seen")}</th></tr>${fr("fable")}${fr("match")}${people.map(p => { const V = AP.map(x => vOf(x, p.email)).filter(Boolean), c = v => V.filter(x => x === v).length;
+      return `<tr>${td(esc(p.name))}${td(`${V.length} / ${AP.length}`)}${td(c("ok"), "y")}${td(c("must"), "cm")}${td(c("later"), "cl")}${td(notes.filter(n => n.e === p.email).length)}${td(p.seen ? when(p.seen) : t("never"))}</tr>`; }).join("")}</table></section>`;
+  } else if (panel === "notes") {
+    P.innerHTML = `<section class="panel"><div class="hr"><h2>${t("o_notes")} (${notes.length})</h2><span class="sp"></span><button class="btn ghost" id="dl"${notes.length ? "" : " disabled"}>${t("o_dl")}</button></div>${notes.length ? `<table>${notes.slice().reverse().map(n => { const it = by.get(n.i); return `<tr><td>${esc(nameOf(n.e))}<br><span class="small">${when(n.t)}</span></td><td dir="auto">${esc(n.b)}<br><span class="small" dir="auto">${esc(it ? plain(it).slice(0, 110) : n.i)}</span></td><td>${it && vOf(it, n.e) ? `<span class="${VC[vOf(it, n.e)]}">${t("v_" + vOf(it, n.e))}</span><br>` : ""}${n.d ? `<span class="y">${t("o_done")}</span>` : ""}</td><td>${it ? `<button class="link" data-go="${esc(n.i)}">${t("o_go")}</button>` : ""}</td></tr>`; }).join("")}</table>` : `<p>${t("o_none")}</p>`}</section>`;
+    P.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { Object.assign(F, { sec: "", lv: "", topic: "", st: "", q: "" }); const i = D.items.indexOf(by.get(b.dataset.go).it); page = Math.floor(i / PER); panel = ""; filters(); draw(); drawPanel(); const r = [...$("it" + D.items[i].n).children].find(x => x.dataset.k === b.dataset.go); r.style.scrollMarginTop = "100px"; r.scrollIntoView(); });
+    $("dl").onclick = () => { const q = s => { s = String(s ?? ""); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; }, rows = [["note", "checker", "date", "course", "version", "item", "same_version", "choice", "done", "text", "body"], ...notes.map(n => { const it = by.get(n.i); return [n.id, nameOf(n.e), n.t, COURSE, D.version, n.i, it && it.h === n.h ? "yes" : "no", it ? { ok: "approved", must: "change needed", later: "improvement, can wait" }[vOf(it, n.e)] || "" : "", n.d ? "yes" : "", it ? plain(it) : "", n.b]; })];
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + rows.map(r => r.map(q).join(",")).join("\r\n")], { type: "text/csv" })); a.download = `${COURSE}_check_notes_${new Date().toISOString().slice(0, 10)}.csv`; a.click(); };
+  } else if (panel === "ppl") {
+    P.innerHTML = `<section class="panel"><h2>${t("o_ppl")}</h2><table><tr><th>${t("o_name")}</th><th>${t("email")}</th><th>${t("o_lang")}</th><th>${t("o_act")}</th><th></th></tr>${people.map((p, i) => `<tr><td>${esc(p.name)}</td><td dir="ltr">${esc(p.email)}</td><td>${p.lang === "ar" ? t("l_ar") : t("l_en")}</td><td class="${p.active ? "y" : "n"}">${p.active ? t("o_on") : t("o_off")}</td><td>${p.role === "owner" ? "" : `<button class="link" data-p="${i}">${p.active ? t("o_close") : t("o_open")}</button>`}</td></tr>`).join("")}</table>
+      <form class="pf" id="pf"><label>${t("o_name")}<input id="p_n" required maxlength="80" dir="auto"></label><label>${t("email")}<input id="p_e" type="email" required dir="ltr"></label>${sel("p_l", t("o_lang"), [["en", t("l_en")], ["ar", t("l_ar")]], "en")}<button class="btn">${t("o_add")}</button></form><p class="small">${t("o_addx")}</p><div id="pm" class="msg" role="status"></div></section>`;
+    const save = async a => { try { await rpc("cr_person", a); await refresh(); drawPanel(); draw(); $("pm").className = "msg ok"; $("pm").textContent = t("o_saved"); } catch (e) { $("pm").className = "msg bad"; $("pm").textContent = t("ckno") + e.message; } };
+    P.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { const p = people[b.dataset.p]; save({ p_email: p.email, p_name: p.name, p_lang: p.lang, p_active: !p.active, p_courses: p.courses }); });
+    $("pf").onsubmit = e => { e.preventDefault(); save({ p_email: $("p_e").value, p_name: $("p_n").value, p_lang: $("p_l").value, p_active: true, p_courses: [COURSE] }); };
+  } else P.innerHTML = "";
+}
+setUI(UI); start();
+</script>
+</body>
+</html>
